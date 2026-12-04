@@ -1,0 +1,18 @@
+# Contrôle qualité à chaque modification : banc d'essai du socle et page à jour.
+name: Contrôle qualité
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  qualite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: node tests/banc-socle.js
+      - name: index.html est à jour
+        run: |
+          python3 tools/integrer-socle.py
+          git diff --exit-code -- index.html app/index.html || (echo "Lancer « python3 tools/integrer-socle.py » puis enregistrer" && exit 1)
