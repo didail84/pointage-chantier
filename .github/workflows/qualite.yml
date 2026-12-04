@@ -12,6 +12,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - run: node tests/banc-socle.js
+      - name: Banc d'essai des calculs (heures, trajets, heures supplémentaires, intempéries)
+        run: node tests/banc-calculs.js
       - name: index.html est à jour
         run: |
           python3 tools/integrer-socle.py

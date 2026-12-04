@@ -16,6 +16,8 @@ Suite **Chantier**. Dépôt : `didail84/pointage-chantier`.
 
 ## Historique
 
+- 2026-12-04 — banc d'essai des calculs `tests/banc-calculs.js` (24 cas, fonctions prises telles quelles dans app/index.html) : journée type comme la feuille Excel (8h15), franchise de trajet, sans pause, départ avant la pause, durée confirmée, chargement, anciennes saisies, intempéries (CIBTP), semaines ISO ; heures supplémentaires 25 % / 50 % refaites à part, paniers, total chantier, distance dépôt ; doublons, heures négatives impossibles.
+
 - 2026-12-04 — **1.1.0** : socle 2.0 recopié dans la page (un seul fichier) : barre allégée sur téléphone, Ctrl+K sur les onglets, notifications, Réglages communs (taille du texte, contraste, lecture à voix haute), rapports de plantage.
 
 - 2026-12-04 : première mise en ligne du code sur GitHub.
