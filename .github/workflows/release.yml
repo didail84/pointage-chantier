@@ -1,0 +1,35 @@
+# Publie la page du Pointage chantier quand une étiquette de version (v1.2.0…) est poussée ou qu'une release est créée.
+name: Publication
+
+on:
+  push:
+    tags: ['v*', 'V*']
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publication-${{ github.event.release.tag_name || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Banc d'essai (un seul cas faux bloque la version)
+        run: node tests/banc-socle.js && node tests/banc-calculs.js
+      - name: Préparer la page
+        run: cp index.html Pointage-Equipe.html
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: Pointage chantier ${{ github.event.release.tag_name || github.ref_name }}
+          body_path: NOTES-VERSION.md
+          tag_name: ${{ github.event.release.tag_name || github.ref_name }}
+          files: |
+            Pointage-Equipe.html
+            controle-*.json
