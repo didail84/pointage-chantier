@@ -1,0 +1,28 @@
+{
+  "logiciel": "Pointage chantier",
+  "bancs": [
+    "node tests/banc-calculs.js"
+  ],
+  "mutation": {
+    "fichiers": [
+      "app/index.html"
+    ],
+    "fonctions": {
+      "app/index.html": [
+        "tCalc",
+        "personMin",
+        "computeRecap",
+        "autoIntemp",
+        "isoWeek",
+        "lundiDe",
+        "fmtH",
+        "distKm",
+        "legacyT"
+      ]
+    },
+    "commande": "node tests/banc-calculs.js",
+    "mutants": 30,
+    "seuil": 0.8,
+    "objectif": 0.7
+  }
+}
