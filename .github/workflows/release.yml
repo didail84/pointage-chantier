@@ -25,7 +25,7 @@ jobs:
         run: node tests/banc-socle.js && node tests/banc-calculs.js
       - name: Préparer la page
         run: cp index.html Pointage-Equipe.html
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           name: Pointage chantier ${{ github.event.release.tag_name || github.ref_name }}
           body_path: NOTES-VERSION.md
