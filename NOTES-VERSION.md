@@ -1,4 +1,9 @@
-## Pointage Équipe 1.2.0
+## Pointage Équipe 1.2.1
+
+### Propriété
+- Mention en bas de la fenêtre et dans « À propos » : **© DIDIER BELTRAN — Toute reproduction et modification du logiciel est interdite.** Licence : tous droits réservés.
+
+### Rappel de la 1.2.0
 
 ### Socle 3.0 « Le Carrefour » — tous les logiciels reliés
 - **Le Carrefour (Ctrl+Maj+K)** : tous vos logiciels en tuiles (ouvrir, côte à côte, mise à jour disponible), « Reprendre » là où vous en étiez, chercher dans tous les logiciels, santé de l’ensemble, copie de toutes les sauvegardes sur clé USB ou NAS.
