@@ -16,6 +16,8 @@ Suite **Chantier**. Dépôt : `didail84/pointage-chantier`.
 
 ## Historique
 
+- 2026-12-12 — **1.3.0** : socle 3.3.0 « Partager » (envoyer par WhatsApp ou mail avec PDF de l’écran, contacts communs, impression avec en-tête et mention ©, numérisation scanner / caméra / photo en PDF, documents et photos par dossier).
+
 - 2026-12-11 — **1.2.1** : mention « © DIDIER BELTRAN — Toute reproduction et modification du logiciel est interdite. » en bas de la fenêtre (socle 3.2.0) ; licence tous droits réservés.
 - 2026-12-05 — **1.2.0** : socle 3.0.0 « Le Carrefour » (réglages communs, registre et lancement des logiciels, Ctrl+Maj+K, rangement de la fenêtre, panneaux redimensionnables, dispositions, mode chantier, presse-papiers chantier, envois entre logiciels, Quoi de neuf, Prochainement, Mon idée, astuces, santé).
 
