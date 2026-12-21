@@ -6,12 +6,18 @@ on:
     tags: ['v*', 'V*']
   release:
     types: [published]
+  # Lancement à la main (onglet Actions › Publication › Run workflow) : fabrique la version indiquée
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Numéro de version (ex. v1.3.0)"
+        required: true
 
 permissions:
   contents: write
 
 concurrency:
-  group: publication-${{ github.event.release.tag_name || github.ref_name }}
+  group: publication-${{ github.event.release.tag_name || inputs.version || github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -27,9 +33,11 @@ jobs:
         run: cp index.html Pointage-Equipe.html
       - uses: softprops/action-gh-release@v2
         with:
-          name: Pointage chantier ${{ github.event.release.tag_name || github.ref_name }}
+          name: Pointage chantier ${{ github.event.release.tag_name || inputs.version || github.ref_name }}
           body_path: NOTES-VERSION.md
-          tag_name: ${{ github.event.release.tag_name || github.ref_name }}
+          tag_name: ${{ github.event.release.tag_name || inputs.version || github.ref_name }}
+          target_commitish: ${{ github.sha }}
+          make_latest: 'true'
           files: |
             Pointage-Equipe.html
             controle-*.json
@@ -63,14 +71,14 @@ jobs:
           mkdir -p app
           cp ../index.html app/index.html
           cp build/icon.png app/icon.png
-          VERSION="${{ github.event.release.tag_name || github.ref_name }}"
+          VERSION="${{ github.event.release.tag_name || inputs.version || github.ref_name }}"
           npm version --no-git-tag-version --allow-same-version "${VERSION#[vV]}"
       - run: npm ci --no-audit --no-fund
       - name: Fabriquer l'installateur
         run: npx electron-builder ${{ matrix.cible }} --publish never
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.event.release.tag_name || github.ref_name }}
+          tag_name: ${{ github.event.release.tag_name || inputs.version || github.ref_name }}
           files: |
             bureau/dist/Pointage-Chantier-Windows.exe
             bureau/dist/Pointage-Chantier-Mac-x64.dmg
