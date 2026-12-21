@@ -33,3 +33,47 @@ jobs:
           files: |
             Pointage-Equipe.html
             controle-*.json
+
+  # Installateurs directs : Windows (.exe), Mac Intel et puce Apple (.dmg), Linux (.AppImage et .deb)
+  installateurs:
+    needs: publier
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            cible: --win
+          - os: macos-latest
+            cible: --mac
+          - os: ubuntu-latest
+            cible: --linux
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: bureau
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm, cache-dependency-path: bureau/package-lock.json}
+      - name: Mettre la page dans l'appli
+        shell: bash
+        run: |
+          mkdir -p app
+          cp ../index.html app/index.html
+          cp build/icon.png app/icon.png
+          VERSION="${{ github.event.release.tag_name || github.ref_name }}"
+          npm version --no-git-tag-version --allow-same-version "${VERSION#[vV]}"
+      - run: npm ci --no-audit --no-fund
+      - name: Fabriquer l'installateur
+        run: npx electron-builder ${{ matrix.cible }} --publish never
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.release.tag_name || github.ref_name }}
+          files: |
+            bureau/dist/Pointage-Chantier-Windows.exe
+            bureau/dist/Pointage-Chantier-Mac-x64.dmg
+            bureau/dist/Pointage-Chantier-Mac-arm64.dmg
+            bureau/dist/Pointage-Chantier-Linux.AppImage
+            bureau/dist/Pointage-Chantier-Linux.deb

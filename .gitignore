@@ -9,3 +9,6 @@ node_modules/
 controle-serie.json
 controle-serie-complete.json
 tests/controle-test-du-test.json
+bureau/node_modules/
+bureau/dist/
+bureau/app/

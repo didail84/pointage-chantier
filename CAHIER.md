@@ -16,6 +16,8 @@ Suite **Chantier**. Dépôt : `didail84/pointage-chantier`.
 
 ## Historique
 
+- 2026-12-21 — **installateurs 1.3.0** : application de bureau (dossier `bureau/`, Electron) fabriquée par GitHub à chaque version : Windows (.exe), Mac Intel et puce Apple (.dmg), Linux (.AppImage et .deb), jointes à la release.
+
 - 2026-12-12 — **1.3.0** : socle 3.3.0 « Partager » (envoyer par WhatsApp ou mail avec PDF de l’écran, contacts communs, impression avec en-tête et mention ©, numérisation scanner / caméra / photo en PDF, documents et photos par dossier).
 
 - 2026-12-11 — **1.2.1** : mention « © DIDIER BELTRAN — Toute reproduction et modification du logiciel est interdite. » en bas de la fenêtre (socle 3.2.0) ; licence tous droits réservés.

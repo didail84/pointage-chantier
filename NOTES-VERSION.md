@@ -1,5 +1,22 @@
 ## Pointage Équipe 1.3.0
 
+### Installer sur l'ordinateur (nouveau)
+Téléchargez le fichier de votre ordinateur, en bas de cette page :
+
+| Ordinateur | Fichier |
+|---|---|
+| Windows 10 ou 11 | `Pointage-Chantier-Windows.exe` |
+| Mac à processeur Intel (macOS 11 ou plus récent) | `Pointage-Chantier-Mac-x64.dmg` |
+| Mac à puce Apple (M1, M2…) | `Pointage-Chantier-Mac-arm64.dmg` |
+| Linux (toutes distributions) | `Pointage-Chantier-Linux.AppImage` |
+| Linux Debian, Ubuntu, Mint | `Pointage-Chantier-Linux.deb` |
+
+- **Windows** : double-cliquez sur le fichier. Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur *Informations complémentaires* puis *Exécuter quand même* (le logiciel n'a pas de signature payante Microsoft).
+- **Mac** : ouvrez le .dmg et glissez *Pointage Chantier* dans *Applications*. Au premier lancement, faites **clic droit › Ouvrir** puis *Ouvrir* (pas de signature payante Apple). Pour savoir quel Mac vous avez : menu Pomme › *À propos de ce Mac* (« Processeur Intel » ou « Puce Apple »).
+- **Linux** : AppImage — clic droit › Propriétés › *Autoriser l'exécution*, puis double-clic. Ou paquet .deb : double-clic, ou `sudo apt install ./Pointage-Chantier-Linux.deb`.
+- Au premier lancement, collez le lien d'installation envoyé par Didier (ou choisissez le fichier .json) : les chantiers, l'équipe et les véhicules s'installent. Les fiches restent sur l'ordinateur, même après une mise à jour.
+- La page seule `Pointage-Equipe.html` reste disponible pour le téléphone.
+
 ### Partager (socle 3.3)
 - Envoyer (📤 en bas de la fenêtre, Ctrl+Maj+E) : par WhatsApp ou par mail, avec le PDF de l’écran affiché ; carnet de contacts commun à tous les logiciels.
 - Imprimer (🖨, Ctrl+P) : avec l’en-tête de la société, la date, les numéros de page et la mention © DIDIER BELTRAN en pied de page.
